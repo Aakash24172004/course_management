@@ -1,0 +1,345 @@
+/* ============================= */
+/* Global Layout Styles          */
+/* ============================= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #121212;
+  color: #fff;
+}
+
+.admin-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* ============================= */
+/* Sidebar Styles                */
+/* ============================= */
+.sidebar {
+  width: 220px;
+  background: #1f1f1f;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  color: #00bcd4;
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 15px;
+  display: block;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  background: #00bcd4;
+  color: #fff;
+}
+
+/* ============================= */
+/* Main Content Area             */
+/* ============================= */
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ============================= */
+/* Topbar Styles                 */
+/* ============================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e1e;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.topbar h1 {
+  font-size: 20px;
+}
+
+.topbar .search-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.topbar img {
+  border-radius: 50%;
+}
+
+/* ============================= */
+/* Dashboard Cards               */
+/* ============================= */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card i {
+  font-size: 28px;
+  color: #00bcd4;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.card:hover {
+  background: #2a2a2a;
+}
+
+/* ============================= */
+/* Manage Courses Page Styles    */
+/* ============================= */
+.manage-courses {
+  background: #252525;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.manage-courses .actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.manage-courses .btn-add {
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.manage-courses table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.manage-courses table th,
+.manage-courses table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.manage-courses table th {
+  background: #2a2a2a;
+  color: #00bcd4;
+}
+
+.manage-courses table tr:hover {
+  background: #333;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.btn-edit {
+  background: #4caf50;
+  color: #fff;
+}
+
+.btn-delete {
+  background: #f44336;
+  color: #fff;
+}
+
+/* ============================= */
+/* Manage Students Page Styles   */
+/* ============================= */
+.manage-students {
+  background: #252525;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.manage-students .actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.manage-students .btn-add {
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.manage-students table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.manage-students table th,
+.manage-students table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.manage-students table th {
+  background: #2a2a2a;
+  color: #00bcd4;
+}
+
+.manage-students table tr:hover {
+  background: #333;
+}
+
+/* Progress Bar */
+.progress-bar {
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 120px;
+  height: 10px;
+}
+
+.progress-bar .progress {
+  background: #00bcd4;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Status Labels */
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.active {
+  background: #4caf50;
+  color: #fff;
+}
+
+.status.inactive {
+  background: #f44336;
+  color: #fff;
+}
+
+/* ============================= */
+/* Recent Students Table Styles  */
+/* ============================= */
+.recent-students {
+  background: #252525;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.recent-students h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #00bcd4;
+}
+
+.recent-students table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.recent-students table th,
+.recent-students table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.recent-students table th {
+  background: #2a2a2a;
+  color: #00bcd4;
+  font-weight: 600;
+}
+
+.recent-students table td {
+  color: #ccc;
+}
+
+.recent-students table tr:hover {
+  background: #333;
+}
+
+/* Status Badge inside Recent Students */
+.recent-students .status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recent-students .status.active {
+  background: #4caf50;
+  color: #fff;
+}
+
+.recent-students .status.inactive {
+  background: #f44336;
+  color: #fff;
+}

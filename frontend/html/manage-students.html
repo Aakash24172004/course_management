@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">CMS Admin</h2>
+      <ul>
+        <li><a href="admin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="manage-courses.html"><i class="fas fa-book"></i> Manage Courses</a></li>
+        <li><a href="manage-students.html" class="active"><i class="fas fa-users"></i> Manage Students</a></li>
+        <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <h1>Manage Students</h1>
+        <div class="search-profile">
+          <input type="text" placeholder="Search students...">
+          <img src="https://via.placeholder.com/40" alt="Admin">
+        </div>
+      </header>
+
+      <!-- Manage Students Section -->
+      <section class="manage-students">
+        <div class="actions">
+          <button class="btn-add"><i class="fas fa-plus"></i> Add Student</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Enrolled Course</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1001</td>
+              <td>Alice Johnson</td>
+              <td>alice@example.com</td>
+              <td>Web Development</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 75%"></div>
+                </div>
+              </td>
+              <td><span class="status active">Active</span></td>
+              <td>
+                <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>#1002</td>
+              <td>Bob Smith</td>
+              <td>bob@example.com</td>
+              <td>Data Science</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 40%"></div>
+                </div>
+              </td>
+              <td><span class="status inactive">Inactive</span></td>
+              <td>
+                <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

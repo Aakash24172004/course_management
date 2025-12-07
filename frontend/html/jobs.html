@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career Board — CourseHub</title>
+  <link rel="stylesheet" href="../css/jobs.css"> <!-- adjust path as needed -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Course<span>Hub</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="jobs.html" class="active">Career Board</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Career Board</h1>
+        <p>Jobs and internships related to your completed courses. Upload your resume and apply in one click.</p>
+      </div>
+      <div class="upload-block">
+        <label class="file-label">
+          <input id="resumeInput" type="file" accept=".pdf,.doc,.docx" />
+          <i class="fas fa-upload"></i> Upload Resume
+        </label>
+        <div id="resumeName" class="resume-name">No resume uploaded</div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Type</label>
+          <select id="typeFilter">
+            <option value="all">All</option>
+            <option value="job">Job</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Skill</label>
+          <input id="skillFilter" placeholder="e.g. JavaScript, Python" />
+        </div>
+
+        <div class="filter-group">
+          <label>Location</label>
+          <input id="locationFilter" placeholder="City or Remote" />
+        </div>
+
+        <div class="filter-group actions">
+          <button id="clearFilters" class="btn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs-section">
+      <h2>Recommended Roles</h2>
+      <div id="jobsGrid" class="jobs-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script>
+    // ===== sample jobs data =====
+    const JOBS = [
+      { id: 1, title: "Frontend Engineer", company: "Pixel Labs", type: "job", skills: ["JavaScript","React","CSS"], location: "Remote", desc: "Build responsive UI and components." },
+      { id: 2, title: "Data Science Intern", company: "DataVista", type: "internship", skills: ["Python","Pandas","SQL"], location: "New York, NY", desc: "Assist with data cleaning and modeling." },
+      { id: 3, title: "Full Stack Developer", company: "DevWorks", type: "job", skills: ["Node.js","Express","MySQL"], location: "San Francisco, CA", desc: "Work on backend APIs and frontend integration." },
+      { id: 4, title: "AI Research Intern", company: "SmartAI", type: "internship", skills: ["Python","TensorFlow","ML"], location: "Remote", desc: "Prototype ML models and evaluate performance." }
+    ];
+
+    let uploadedResume = null;
+
+    const jobsGrid = document.getElementById('jobsGrid');
+    const typeFilter = document.getElementById('typeFilter');
+    const skillFilter = document.getElementById('skillFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    const clearFilters = document.getElementById('clearFilters');
+    const resumeInput = document.getElementById('resumeInput');
+    const resumeName = document.getElementById('resumeName');
+    const toast = document.getElementById('toast');
+
+    function renderJobs(list) {
+      jobsGrid.innerHTML = '';
+      if (list.length === 0) {
+        jobsGrid.innerHTML = '<div class="no-results">No roles match your filters.</div>';
+        return;
+      }
+
+      list.forEach(job => {
+        const card = document.createElement('div');
+        card.className = 'job-card';
+        card.innerHTML = `
+          <div class="job-head">
+            <div>
+              <h3>${job.title}</h3>
+              <div class="company">${job.company} • <span class="type">${job.type}</span></div>
+            </div>
+            <div class="location">${job.location}</div>
+          </div>
+          <p class="desc">${job.desc}</p>
+          <div class="skills">
+            ${job.skills.map(s => `<span class="skill">${s}</span>`).join('')}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-apply" data-id="${job.id}">Apply</button>
+            <button class="btn btn-save" data-id="${job.id}"><i class="far fa-bookmark"></i> Save</button>
+          </div>
+        `;
+        jobsGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('.btn-apply').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.dataset.id);
+          applyToJob(id);
+        });
+      });
+      document.querySelectorAll('.btn-save').forEach(b => {
+        b.addEventListener('click', () => {
+          showToast('Saved to your jobs list (demo)');
+        });
+      });
+    }
+
+    function filterJobs() {
+      const type = typeFilter.value;
+      const skill = skillFilter.value.trim().toLowerCase();
+      const location = locationFilter.value.trim().toLowerCase();
+
+      const result = JOBS.filter(j => {
+        if (type !== 'all' && j.type !== type) return false;
+        if (skill) {
+          const found = j.skills.some(s => s.toLowerCase().includes(skill));
+          if (!found && !j.title.toLowerCase().includes(skill)) return false;
+        }
+        if (location) {
+          if (!j.location.toLowerCase().includes(location)) return false;
+        }
+        return true;
+      });
+      renderJobs(result);
+    }
+
+    function applyToJob(jobId) {
+      const job = JOBS.find(j => j.id === jobId);
+      if (!job) return;
+      if (!uploadedResume) {
+        showToast('Please upload your resume before applying', true);
+        return;
+      }
+      showToast(`Applied to "${job.title}" at ${job.company} — resume attached`);
+    }
+
+    function showToast(message, isError = false) {
+      toast.textContent = message;
+      toast.className = 'toast' + (isError ? ' toast-error' : '');
+      toast.style.opacity = 1;
+      setTimeout(() => { toast.style.opacity = 0; }, 3000);
+    }
+
+    resumeInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const allowed = ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!allowed.includes(file.type)) {
+        showToast('Unsupported file type. Use PDF or DOC/DOCX', true);
+        resumeInput.value = '';
+        return;
+      }
+      uploadedResume = file;
+      resumeName.textContent = `${file.name} (${Math.round(file.size/1024)} KB)`;
+      showToast('Resume uploaded');
+    });
+
+    typeFilter.addEventListener('change', filterJobs);
+    skillFilter.addEventListener('input', debounce(filterJobs, 300));
+    locationFilter.addEventListener('input', debounce(filterJobs, 300));
+    clearFilters.addEventListener('click', () => {
+      typeFilter.value = 'all';
+      skillFilter.value = '';
+      locationFilter.value = '';
+      filterJobs();
+    });
+
+    function debounce(fn, wait) {
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), wait);
+      };
+    }
+
+    renderJobs(JOBS);
+  </script>
+</body>
+</html>

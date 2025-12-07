@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Course Management</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">CMS Admin</h2>
+      <ul>
+        <li><a href="admin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="manage-courses.html"><i class="fas fa-book"></i> Manage Courses</a></li>
+        <li><a href="manage-students.html"><i class="fas fa-users"></i> Manage Students</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <div class="search-profile">
+          <input type="text" placeholder="Search...">
+          <img src="https://via.placeholder.com/40" alt="Admin">
+        </div>
+      </header>
+
+      <!-- Dashboard Cards -->
+      <section class="dashboard-content">
+        <h2>Dashboard Overview</h2>
+        <div class="cards-container">
+          <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>1,250</h3>
+            <p>Total Students</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-book-open"></i>
+            <h3>35</h3>
+            <p>Active Courses</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>4,800</h3>
+            <p>Total Enrollments</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-dollar-sign"></i>
+            <h3>$12,400</h3>
+            <p>Revenue</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Students -->
+      <section class="recent-students">
+        <h2>Recent Students</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Arjun Kumar</td>
+              <td>arjun@example.com</td>
+              <td>Web Development</td>
+              <td><span class="status active">Active</span></td>
+            </tr>
+            <tr>
+              <td>Sneha R</td>
+              <td>sneha@example.com</td>
+              <td>Data Science</td>
+              <td><span class="status inactive">Inactive</span></td>
+            </tr>
+            <tr>
+              <td>Rahul M</td>
+              <td>rahul@example.com</td>
+              <td>UI/UX Design</td>
+              <td><span class="status active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

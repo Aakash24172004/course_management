@@ -1,0 +1,144 @@
+/* Reset & Base */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Header */
+.header {
+  background-color: #1e1e1e;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.header .logo span {
+  color: #ffffff;
+}
+
+.header nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.header nav ul li {
+  margin-left: 20px;
+}
+
+.header nav ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.header nav ul li a:hover,
+.header nav ul li a.active {
+  color: #ff9800;
+}
+
+/* Course Details */
+.course-details {
+  padding: 60px 40px;
+}
+
+.course-header h1 {
+  font-size: 36px;
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+.course-header .subtitle {
+  font-size: 18px;
+  color: #bbbbbb;
+  margin-bottom: 40px;
+}
+
+/* Layout */
+.course-info {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Left Side */
+.course-content {
+  flex: 2;
+  min-width: 300px;
+}
+
+.course-content h2, 
+.course-content h3 {
+  color: #ff9800;
+  margin-top: 20px;
+}
+
+.course-content p {
+  line-height: 1.6;
+  color: #cccccc;
+}
+
+.course-content ul,
+.course-content ol {
+  margin-left: 20px;
+  color: #bbbbbb;
+}
+
+/* Right Side */
+.course-sidebar {
+  flex: 1;
+  min-width: 250px;
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  height: fit-content;
+}
+
+.instructor h3 {
+  margin-bottom: 10px;
+  color: #ff9800;
+}
+
+.enroll-box {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.enroll-box h3 {
+  margin-bottom: 10px;
+  color: #ff9800;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #ff9800;
+  color: #121212;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #e68900;
+}

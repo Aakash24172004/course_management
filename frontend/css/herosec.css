@@ -1,0 +1,94 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 2rem;
+  background: linear-gradient(135deg, #1e1e1e 0%, #111111 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hero Content */
+.hero-content {
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #cccccc;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Primary CTA */
+.primary-btn {
+  background: #ff9800; /* green accent */
+  color: #121212;
+}
+.primary-btn:hover {
+  background: #ff9800;
+  transform: translateY(-2px);
+}
+
+/* Secondary CTA */
+.secondary-btn {
+  border: 2px solid #ff9800;
+  color: #ff9800;
+}
+.secondary-btn:hover {
+  background: #ff9800;
+  color: #121212;
+  transform: translateY(-2px);
+}
+
+/* Optional: Glow effect background */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(74,222,128,0.3) 0%, transparent 70%);
+  top: -100px;
+  left: -100px;
+  z-index: 1;
+  filter: blur(80px);
+}
